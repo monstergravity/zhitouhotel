@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  quackpond-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.local
+    container_name: quackpond-backend-local
+    ports:
+      - "8003:8003"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8003
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - quackpond-network
+
+networks:
+  quackpond-network:
+    driver: bridge
